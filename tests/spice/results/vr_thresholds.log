@@ -1,0 +1,41 @@
+vr1 bracket 2236 10000
+vr1 bracket 4729 10000
+vr1 bracket 6877 10000
+vr1 bracket 6877 8293
+vr1 bracket 7551 8293
+vr1 bracket 7551 7913
+vr1 bracket 7730 7913
+vr1 bracket 7730 7821
+vr1 {'threshold_ohms': 7776, 'bracket_ohms': [7730, 7821], 'default_ohms': 9330.0, 'at_default': {'freq_hz': 124.66727893644759, 'peak_v': 5.416917961127812, 'tau_s': 0.0024939238667629655, 'late_over_peak': 0.00013603304274829915, 'mid_over_late': 7.315723448361629, 'settle_v': 2.4454803344429106}, 'ac_at_default': {'f0_hz': 2075.056831636513, 'q': 14.727492350607527, 'peak_ohms': 5385343.54091439}}
+vr2 bracket 2236 10000
+vr2 bracket 4729 10000
+vr2 bracket 6877 10000
+vr2 bracket 6877 8293
+vr2 bracket 7551 8293
+vr2 bracket 7913 8293
+vr2 bracket 8101 8293
+vr2 bracket 8101 8196
+vr2 {'threshold_ohms': 8148, 'bracket_ohms': [8101, 8196], 'default_ohms': 9780.0, 'at_default': {'freq_hz': 63.96221561038282, 'peak_v': 4.965867613235202, 'tau_s': 0.004555049487667655, 'late_over_peak': 2.742999965907628e-05, 'mid_over_late': 26.198575253136934, 'settle_v': 2.4454782190827618}, 'ac_at_default': {'f0_hz': 1169.5801682892024, 'q': 14.727492350607362, 'peak_ohms': 3927788.0478237486}}
+vr5 bracket 500 2236
+vr5 bracket 1057 2236
+vr5 bracket 1057 1538
+vr5 bracket 1275 1538
+vr5 bracket 1400 1538
+vr5 bracket 1467 1538
+vr5 bracket 1467 1502
+vr5 bracket 1467 1485
+vr5 {'threshold_ohms': 1476, 'bracket_ohms': [1467, 1485], 'default_ohms': 1770.0, 'at_default': {'freq_hz': 249.07827780359318, 'peak_v': 4.620815802934545, 'tau_s': 0.04117276003427575, 'late_over_peak': 0.11734623123198222, 'mid_over_late': 1.8507973586686906, 'settle_v': 2.449477112395595}, 'ac_at_default': {'f0_hz': 249.18964745418117, 'q': 32.187189558674774, 'peak_ohms': 6361454.151446543}}
+vr6 bracket 500 2236
+vr6 bracket 1057 2236
+vr6 bracket 1057 1538
+vr6 bracket 1275 1538
+vr6 bracket 1400 1538
+vr6 bracket 1400 1467
+vr6 bracket 1400 1433
+vr6 bracket 1417 1433
+vr6 {'threshold_ohms': 1425, 'bracket_ohms': [1417, 1433], 'default_ohms': 1710.0, 'at_default': {'freq_hz': 121.61529620561825, 'peak_v': 7.7814788715411245, 'tau_s': 0.002383834130089451, 'late_over_peak': 5.099619883702903e-06, 'mid_over_late': 245.36834744664165, 'settle_v': 2.445479034649005}, 'ac_at_default': {'f0_hz': 3568.863977081671, 'q': 21.17093953377146, 'peak_ohms': 44584880.87495201}}
+Traceback (most recent call last):
+  File "tests\spice\sweep_vr.py", line 123, in <module>
+    json.dumps({k: v["default_ohms"] for k, v in res.items()}, indent=1))
+                   ~^^^^^^^^^^^^^^^^
+KeyError: 'default_ohms'

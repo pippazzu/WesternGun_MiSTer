@@ -1,0 +1,271 @@
+{
+ "footsteps": [
+  {
+   "m": 12,
+   "ne": 30,
+   "ny": 41,
+   "solve_ops": {
+    "fix": 1590,
+    "fix_nz": 482,
+    "mul": 512,
+    "add": 471,
+    "cvt": 53
+   },
+   "t_p": 37,
+   "t_tail": 291,
+   "iter_ops": {
+    "div": 154,
+    "cmp": 138,
+    "add": 982,
+    "mul": 1110
+   },
+   "iter_calls": {
+    "exp": 12,
+    "tanh": 4
+   },
+   "t_iter": 1712,
+   "F_nz": 135,
+   "elements": [
+    "Diode",
+    "Diode",
+    "Diode",
+    "Diode",
+    "GainStage",
+    "GainStage",
+    "GainStage",
+    "GainStage"
+   ]
+  }
+ ],
+ "pon": [
+  {
+   "m": 3,
+   "ne": 7,
+   "ny": 9,
+   "solve_ops": {
+    "fix": 84,
+    "fix_nz": 64,
+    "mul": 32,
+    "add": 23,
+    "cvt": 12
+   },
+   "t_p": 14,
+   "t_tail": 219,
+   "iter_ops": {
+    "div": 25,
+    "cmp": 21,
+    "add": 52,
+    "mul": 57
+   },
+   "iter_calls": {
+    "exp": 3,
+    "tanh": 1
+   },
+   "t_iter": 451,
+   "F_nz": 9,
+   "elements": [
+    "Diode",
+    "GainStage"
+   ]
+  }
+ ],
+ "rock": [
+  {
+   "m": 3,
+   "ne": 7,
+   "ny": 9,
+   "solve_ops": {
+    "fix": 84,
+    "fix_nz": 66,
+    "mul": 32,
+    "add": 23,
+    "cvt": 12
+   },
+   "t_p": 14,
+   "t_tail": 219,
+   "iter_ops": {
+    "div": 25,
+    "cmp": 21,
+    "add": 52,
+    "mul": 57
+   },
+   "iter_calls": {
+    "exp": 3,
+    "tanh": 1
+   },
+   "t_iter": 451,
+   "F_nz": 9,
+   "elements": [
+    "Diode",
+    "GainStage"
+   ]
+  },
+  {
+   "m": 5,
+   "ne": 7,
+   "ny": 9,
+   "solve_ops": {
+    "fix": 98,
+    "fix_nz": 52,
+    "mul": 54,
+    "add": 45,
+    "cvt": 14
+   },
+   "t_p": 14,
+   "t_tail": 235,
+   "iter_ops": {
+    "div": 37,
+    "cmp": 40,
+    "add": 129,
+    "mul": 137
+   },
+   "iter_calls": {
+    "exp": 4,
+    "tanh": 2
+   },
+   "t_iter": 672,
+   "F_nz": 25,
+   "elements": [
+    "Diode",
+    "GainStage",
+    "SinkOutput"
+   ]
+  }
+ ],
+ "noise_amp": [
+  {
+   "m": 2,
+   "ne": 5,
+   "ny": 6,
+   "solve_ops": {
+    "fix": 40,
+    "fix_nz": 39,
+    "mul": 16,
+    "add": 10,
+    "cvt": 8
+   },
+   "t_p": 12,
+   "t_tail": 211,
+   "iter_ops": {
+    "div": 20,
+    "cmp": 13,
+    "add": 33,
+    "mul": 35
+   },
+   "iter_calls": {
+    "exp": 2,
+    "tanh": 1
+   },
+   "t_iter": 391,
+   "F_nz": 4,
+   "elements": [
+    "GainStage"
+   ]
+  }
+ ],
+ "scream": [
+  {
+   "m": 6,
+   "ne": 8,
+   "ny": 11,
+   "solve_ops": {
+    "fix": 136,
+    "fix_nz": 86,
+    "mul": 74,
+    "add": 63,
+    "cvt": 17
+   },
+   "t_p": 15,
+   "t_tail": 243,
+   "iter_ops": {
+    "div": 46,
+    "cmp": 51,
+    "add": 171,
+    "mul": 197
+   },
+   "iter_calls": {
+    "exp": 6,
+    "tanh": 1
+   },
+   "t_iter": 769,
+   "F_nz": 36,
+   "elements": [
+    "Diode",
+    "Diode",
+    "Diode",
+    "Diode",
+    "GainStage"
+   ]
+  },
+  {
+   "m": 8,
+   "ne": 8,
+   "ny": 11,
+   "solve_ops": {
+    "fix": 152,
+    "fix_nz": 76,
+    "mul": 100,
+    "add": 89,
+    "cvt": 19
+   },
+   "t_p": 15,
+   "t_tail": 259,
+   "iter_ops": {
+    "div": 64,
+    "cmp": 76,
+    "add": 338,
+    "mul": 373
+   },
+   "iter_calls": {
+    "exp": 7,
+    "tanh": 2
+   },
+   "t_iter": 1046,
+   "F_nz": 64,
+   "elements": [
+    "Diode",
+    "Diode",
+    "Diode",
+    "Diode",
+    "GainStage",
+    "SinkOutput"
+   ]
+  }
+ ],
+ "out": [
+  {
+   "m": 8,
+   "ne": 22,
+   "ny": 24,
+   "solve_ops": {
+    "fix": 704,
+    "fix_nz": 388,
+    "mul": 204,
+    "add": 180,
+    "cvt": 32
+   },
+   "t_p": 29,
+   "t_tail": 99,
+   "iter_ops": {
+    "div": 80,
+    "cmp": 76,
+    "add": 348,
+    "mul": 404
+   },
+   "iter_calls": {
+    "exp": 8,
+    "sqrt": 2
+   },
+   "t_iter": 1074,
+   "F_nz": 64,
+   "elements": [
+    "Diode",
+    "Diode",
+    "Diode",
+    "Diode",
+    "Transistor",
+    "Transistor"
+   ]
+  }
+ ]
+}

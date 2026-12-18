@@ -1,0 +1,1356 @@
+[
+ {
+  "sound": "Footsteps L",
+  "scenario": "footsteps_left",
+  "feature": "filter A ring frequency",
+  "path": [
+   "filter_a",
+   "freq_hz"
+  ],
+  "kind": "hz",
+  "reference": 1158.730281420729,
+  "spread_values": [
+   1158.7225214214764
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 1158.7126024927688,
+   "ic3_5_0": 1158.9555481221028,
+   "sw15_1": 1158.7245174754585,
+   "c_mixc_base_1": 1158.730393549272
+  }
+ },
+ {
+  "sound": "Footsteps L",
+  "scenario": "footsteps_left",
+  "feature": "filter A decay tau",
+  "path": [
+   "filter_a",
+   "tau_s"
+  ],
+  "kind": "s",
+  "reference": 0.003514652902107033,
+  "spread_values": [
+   0.0035117783377087985
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.0035058490796540435,
+   "ic3_5_0": 0.0035131035525425083,
+   "sw15_1": 0.003511818815281815,
+   "c_mixc_base_1": 0.0035146609271309204
+  }
+ },
+ {
+  "sound": "Footsteps L",
+  "scenario": "footsteps_left",
+  "feature": "filter A ring peak",
+  "path": [
+   "filter_a",
+   "peak_v"
+  ],
+  "kind": "v",
+  "reference": 1.8756696941669986,
+  "spread_values": [
+   1.876893722253339
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 1.8753992556822532,
+   "ic3_5_0": 3.8970833543907166,
+   "sw15_1": 1.8755943023808064,
+   "c_mixc_base_1": 1.875663814737761
+  }
+ },
+ {
+  "sound": "Footsteps L",
+  "scenario": "footsteps_left",
+  "feature": "filter B ring frequency",
+  "path": [
+   "filter_b",
+   "freq_hz"
+  ],
+  "kind": "hz",
+  "reference": 2015.2191891171428,
+  "spread_values": [
+   2015.1755030928018
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 2015.131023863171,
+   "ic3_5_0": 2018.3891061126913,
+   "sw15_1": 2015.1884848994152,
+   "c_mixc_base_1": 2015.2194967333837
+  }
+ },
+ {
+  "sound": "Footsteps L",
+  "scenario": "footsteps_left",
+  "feature": "filter B decay tau",
+  "path": [
+   "filter_b",
+   "tau_s"
+  ],
+  "kind": "s",
+  "reference": 0.0016117202817361284,
+  "spread_values": [
+   0.0016096407050517198
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.0016060415797446172,
+   "ic3_5_0": 0.0015296291863605212,
+   "sw15_1": 0.0016099256471423784,
+   "c_mixc_base_1": 0.0016117456719184312
+  }
+ },
+ {
+  "sound": "Footsteps L",
+  "scenario": "footsteps_left",
+  "feature": "filter B ring peak",
+  "path": [
+   "filter_b",
+   "peak_v"
+  ],
+  "kind": "v",
+  "reference": 2.71430736244624,
+  "spread_values": [
+   2.718163597926573
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 2.713807046800179,
+   "ic3_5_0": 5.273992883978094,
+   "sw15_1": 2.7141571720846915,
+   "c_mixc_base_1": 2.714357710104105
+  }
+ },
+ {
+  "sound": "Footsteps L",
+  "scenario": "footsteps_left",
+  "feature": "pin 5 peak RMS (5 ms)",
+  "path": [
+   "out",
+   "p5",
+   "envelope",
+   "peak_rms_v"
+  ],
+  "kind": "v",
+  "reference": 0.07868280895669434,
+  "spread_values": [
+   0.0786587413592979
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 0.07862457278111,
+   "ic3_5_0": 0.23225958618615533,
+   "sw15_1": 0.07866534551419889,
+   "c_mixc_base_1": 0.0801128473463739
+  }
+ },
+ {
+  "sound": "Footsteps R",
+  "scenario": "footsteps_right",
+  "feature": "filter A ring frequency",
+  "path": [
+   "filter_a",
+   "freq_hz"
+  ],
+  "kind": "hz",
+  "reference": 1169.915871223783,
+  "spread_values": [
+   1169.908630124074
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 1169.8992055864408,
+   "ic3_5_0": 1169.963183364734,
+   "sw15_1": 1169.9103895515125,
+   "c_mixc_base_1": 1169.9160227046684
+  }
+ },
+ {
+  "sound": "Footsteps R",
+  "scenario": "footsteps_right",
+  "feature": "filter A decay tau",
+  "path": [
+   "filter_a",
+   "tau_s"
+  ],
+  "kind": "s",
+  "reference": 0.003907743833168253,
+  "spread_values": [
+   0.0039025992959682656
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.0038966541682324135,
+   "ic3_5_0": 0.003908216736061871,
+   "sw15_1": 0.0039041894753846147,
+   "c_mixc_base_1": 0.003907757203422604
+  }
+ },
+ {
+  "sound": "Footsteps R",
+  "scenario": "footsteps_right",
+  "feature": "filter A ring peak",
+  "path": [
+   "filter_a",
+   "peak_v"
+  ],
+  "kind": "v",
+  "reference": 1.8988230033277291,
+  "spread_values": [
+   1.9004379310151867
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 1.8985610282768517,
+   "ic3_5_0": 3.91228978898904,
+   "sw15_1": 1.8987460924563833,
+   "c_mixc_base_1": 1.8988246357557508
+  }
+ },
+ {
+  "sound": "Footsteps R",
+  "scenario": "footsteps_right",
+  "feature": "filter B ring frequency",
+  "path": [
+   "filter_b",
+   "freq_hz"
+  ],
+  "kind": "hz",
+  "reference": 2074.6346962796015,
+  "spread_values": [
+   2074.599468917459
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 2074.557022085459,
+   "ic3_5_0": 2075.776557715666,
+   "sw15_1": 2074.6100569358523,
+   "c_mixc_base_1": 2074.634852222496
+  }
+ },
+ {
+  "sound": "Footsteps R",
+  "scenario": "footsteps_right",
+  "feature": "filter B decay tau",
+  "path": [
+   "filter_b",
+   "tau_s"
+  ],
+  "kind": "s",
+  "reference": 0.0021970679196791315,
+  "spread_values": [
+   0.002192819865560879
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.0021860180800717024,
+   "ic3_5_0": 0.002128280995350077,
+   "sw15_1": 0.0021936027969344353,
+   "c_mixc_base_1": 0.00219705006200053
+  }
+ },
+ {
+  "sound": "Footsteps R",
+  "scenario": "footsteps_right",
+  "feature": "filter B ring peak",
+  "path": [
+   "filter_b",
+   "peak_v"
+  ],
+  "kind": "v",
+  "reference": 2.83513971417615,
+  "spread_values": [
+   2.8405791225540082
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 2.8346433458068643,
+   "ic3_5_0": 5.292067559654314,
+   "sw15_1": 2.835020319530086,
+   "c_mixc_base_1": 2.835248498760248
+  }
+ },
+ {
+  "sound": "Footsteps R",
+  "scenario": "footsteps_right",
+  "feature": "pin 5 peak RMS (5 ms)",
+  "path": [
+   "out",
+   "p5",
+   "envelope",
+   "peak_rms_v"
+  ],
+  "kind": "v",
+  "reference": 0.0806162877870015,
+  "spread_values": [
+   0.08058988720452583
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 0.0805540217999215,
+   "ic3_5_0": 0.24148577867590906,
+   "sw15_1": 0.08059765318017346,
+   "c_mixc_base_1": 0.08220418101547312
+  }
+ },
+ {
+  "sound": "Pon",
+  "scenario": "pon",
+  "feature": "ring frequency",
+  "path": [
+   "release",
+   "freq_hz"
+  ],
+  "kind": "hz",
+  "reference": 247.71617012524703,
+  "spread_values": [
+   247.71606895708098
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 247.71585866797972,
+   "ic3_5_0": 247.71617040511367,
+   "sw15_1": 247.71607063941792,
+   "c_mixc_base_1": 247.71616141000666
+  }
+ },
+ {
+  "sound": "Pon",
+  "scenario": "pon",
+  "feature": "decay tau",
+  "path": [
+   "release",
+   "tau_s"
+  ],
+  "kind": "s",
+  "reference": 0.03803797046775269,
+  "spread_values": [
+   0.038020787759248977
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.03787987510585363,
+   "ic3_5_0": 0.03803796276489774,
+   "sw15_1": 0.03801967106268605,
+   "c_mixc_base_1": 0.03803734568609747
+  }
+ },
+ {
+  "sound": "Pon",
+  "scenario": "pon",
+  "feature": "ring peak (filter output)",
+  "path": [
+   "release",
+   "peak_v"
+  ],
+  "kind": "v",
+  "reference": 4.161996969382061,
+  "spread_values": [
+   4.163198219510496
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 1.4573132411011265,
+   "ic3_5_0": 4.161983882198726,
+   "sw15_1": 4.161932061088625,
+   "c_mixc_base_1": 4.161088342931123
+  }
+ },
+ {
+  "sound": "Pon",
+  "scenario": "pon",
+  "feature": "pin 5 peak RMS (5 ms)",
+  "path": [
+   "out",
+   "p5",
+   "envelope",
+   "peak_rms_v"
+  ],
+  "kind": "v",
+  "reference": 0.9143267807413963,
+  "spread_values": [
+   0.9142652687277466
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 0.8889665707320304,
+   "ic3_5_0": 0.9143258927192809,
+   "sw15_1": 0.9143041102036334,
+   "c_mixc_base_1": 0.9391256777971551
+  }
+ },
+ {
+  "sound": "Pon",
+  "scenario": "pon",
+  "feature": "pin 5 time to -6 dB",
+  "path": [
+   "out",
+   "p5",
+   "envelope",
+   "t_minus6db_s"
+  ],
+  "kind": "s",
+  "reference": 0.09250000000000001,
+  "spread_values": [
+   0.09250000000000001
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.0625,
+   "ic3_5_0": 0.09250000000000001,
+   "sw15_1": 0.09250000000000001,
+   "c_mixc_base_1": 0.09250000000000001
+  }
+ },
+ {
+  "sound": "Rock",
+  "scenario": "rock",
+  "feature": "ring frequency",
+  "path": [
+   "release",
+   "freq_hz"
+  ],
+  "kind": "hz",
+  "reference": 3565.2446295048853,
+  "spread_values": [
+   3565.0538823974816
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 3561.453569041578,
+   "ic3_5_0": 3565.24893199555,
+   "sw15_1": 3565.0835577691105,
+   "c_mixc_base_1": 3565.189336466328
+  }
+ },
+ {
+  "sound": "Rock",
+  "scenario": "rock",
+  "feature": "decay tau",
+  "path": [
+   "release",
+   "tau_s"
+  ],
+  "kind": "s",
+  "reference": 0.0019271051588960644,
+  "spread_values": [
+   0.0019180701667268452
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.0016836415130609403,
+   "ic3_5_0": 0.0019271909431679893,
+   "sw15_1": 0.0019203823284020842,
+   "c_mixc_base_1": 0.0019260867943755647
+  }
+ },
+ {
+  "sound": "Rock",
+  "scenario": "rock",
+  "feature": "ring peak (filter output)",
+  "path": [
+   "release",
+   "peak_v"
+  ],
+  "kind": "v",
+  "reference": 5.731871784012665,
+  "spread_values": [
+   5.731851523671604
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 3.4389090772033626,
+   "ic3_5_0": 5.731855966420542,
+   "sw15_1": 5.731857672912425,
+   "c_mixc_base_1": 5.729419624634886
+  }
+ },
+ {
+  "sound": "Rock",
+  "scenario": "rock",
+  "feature": "pin 5 peak RMS (5 ms)",
+  "path": [
+   "out",
+   "p5",
+   "envelope",
+   "peak_rms_v"
+  ],
+  "kind": "v",
+  "reference": 1.123724112935879,
+  "spread_values": [
+   1.1238094941998031
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 0.8863657784930113,
+   "ic3_5_0": 1.1237214660260475,
+   "sw15_1": 1.1237078839649683,
+   "c_mixc_base_1": 1.1270612239279565
+  }
+ },
+ {
+  "sound": "Shot",
+  "scenario": "shot",
+  "feature": "IC6 pulse width",
+  "path": [
+   "gate_width_s"
+  ],
+  "kind": "s",
+  "reference": 0.07706,
+  "spread_values": [
+   0.07697000000000001,
+   0.07702
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.07707,
+   "ic3_5_0": 0.07707,
+   "sw15_1": 0.07695,
+   "c_mixc_base_1": 0.07707
+  }
+ },
+ {
+  "sound": "Shot",
+  "scenario": "shot",
+  "feature": "ENV peak",
+  "path": [
+   "env_peak_v"
+  ],
+  "kind": "v",
+  "reference": 3.361647496420052,
+  "spread_values": [
+   3.3585768977678696,
+   3.3688648716779697
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 3.31653619840559,
+   "ic3_5_0": 3.361447071888481,
+   "sw15_1": 0.0001376868417361165,
+   "c_mixc_base_1": 3.3512934286426717
+  }
+ },
+ {
+  "sound": "Shot",
+  "scenario": "shot",
+  "feature": "ENV time to 90 %",
+  "path": [
+   "env_t90_s"
+  ],
+  "kind": "s",
+  "reference": 0.012820000000000002,
+  "spread_values": [
+   0.012820000000000002,
+   0.012900000000000005
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.012460000000000002,
+   "ic3_5_0": 0.012820000000000002,
+   "sw15_1": -0.01994,
+   "c_mixc_base_1": 0.012750000000000001
+  }
+ },
+ {
+  "sound": "Shot",
+  "scenario": "shot",
+  "feature": "ENV at 100 ms",
+  "path": [
+   "env_at_ms",
+   "100"
+  ],
+  "kind": "v",
+  "reference": 1.9357962236751298,
+  "spread_values": [
+   1.932841584448549,
+   1.930603698577702
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 1.9060454654052184,
+   "ic3_5_0": 1.9319639157277118,
+   "sw15_1": 0.00012439136331604384,
+   "c_mixc_base_1": 1.927796029534549
+  }
+ },
+ {
+  "sound": "Shot",
+  "scenario": "shot",
+  "feature": "ENV decay tau",
+  "path": [
+   "env_decay_tau_s"
+  ],
+  "kind": "s",
+  "reference": 0.19442042967687612,
+  "spread_values": [
+   0.19420683133207584,
+   0.19467608086968097
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.1920187335396372,
+   "ic3_5_0": 0.1942857187085067,
+   "sw15_1": null,
+   "c_mixc_base_1": 0.19521968023521694
+  }
+ },
+ {
+  "sound": "Shot",
+  "scenario": "shot",
+  "feature": "pin 5 peak RMS (20 ms)",
+  "path": [
+   "out",
+   "p5",
+   "envelope",
+   "peak_rms_v"
+  ],
+  "kind": "v",
+  "reference": 0.45367825846409443,
+  "spread_values": [
+   0.4602283544565577,
+   0.47514101075514253
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 1.2044730035848805
+  },
+  "alternatives": {
+   "amp15_0": 0.47477156168635626,
+   "ic3_5_0": 0.4671715115348559,
+   "sw15_1": 6.530552510605568e-05,
+   "c_mixc_base_1": 0.504781764684787
+  }
+ },
+ {
+  "sound": "Shot",
+  "scenario": "shot",
+  "feature": "pin 5 RMS at 50 ms",
+  "path": [
+   "out",
+   "p5",
+   "rms_at_ms",
+   "50"
+  ],
+  "kind": "v",
+  "reference": 0.4304713415332588,
+  "spread_values": [
+   0.40860938520228024,
+   0.4081053343930383
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 1.3903183341810115
+  },
+  "alternatives": {
+   "amp15_0": 0.26086379477211835,
+   "ic3_5_0": 0.4069498634164621,
+   "sw15_1": 3.682712111179912e-05,
+   "c_mixc_base_1": 0.4492791776811194
+  }
+ },
+ {
+  "sound": "Shot",
+  "scenario": "shot",
+  "feature": "pin 5 RMS at 90 ms",
+  "path": [
+   "out",
+   "p5",
+   "rms_at_ms",
+   "90"
+  ],
+  "kind": "v",
+  "reference": 0.28248968523552354,
+  "spread_values": [
+   0.27777626076746964,
+   0.2735854503325693
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.8345758474175722
+  },
+  "alternatives": {
+   "amp15_0": 0.15217538654491525,
+   "ic3_5_0": 0.274719447652491,
+   "sw15_1": 3.609436776959434e-05,
+   "c_mixc_base_1": 0.4181883569300496
+  }
+ },
+ {
+  "sound": "Shot",
+  "scenario": "shot",
+  "feature": "pin 5 time to -20 dB",
+  "path": [
+   "out",
+   "p5",
+   "envelope",
+   "t_minus20db_s"
+  ],
+  "kind": "s",
+  "reference": 0.13,
+  "spread_values": [
+   0.13,
+   0.13
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.11,
+   "ic3_5_0": 0.13,
+   "sw15_1": null,
+   "c_mixc_base_1": 0.13
+  }
+ },
+ {
+  "sound": "Shot",
+  "scenario": "shot",
+  "feature": "pin 5 spectral centroid",
+  "path": [
+   "out",
+   "p5",
+   "spectrum",
+   "centroid_hz"
+  ],
+  "kind": "hz",
+  "reference": 2260.8813683960257,
+  "spread_values": [
+   2318.7790562336354,
+   2354.839463250719
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.12194431716267778
+  },
+  "alternatives": {
+   "amp15_0": 853.420590711155,
+   "ic3_5_0": 2378.646764436635,
+   "sw15_1": 3896.65992037721,
+   "c_mixc_base_1": 3208.3455741030657
+  }
+ },
+ {
+  "sound": "Scream",
+  "scenario": "scream",
+  "feature": "IC7 pulse width",
+  "path": [
+   "gate_width_s"
+  ],
+  "kind": "s",
+  "reference": 0.11225,
+  "spread_values": [
+   0.11225,
+   0.1123
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.05
+  },
+  "alternatives": {
+   "amp15_0": 0.11239,
+   "ic3_5_0": 0.11220000000000001,
+   "sw15_1": 0.11221000000000002,
+   "c_mixc_base_1": 0.11234000000000001
+  }
+ },
+ {
+  "sound": "Scream",
+  "scenario": "scream",
+  "feature": "oscillator frequency",
+  "path": [
+   "oscillator",
+   "freq_hz"
+  ],
+  "kind": "hz",
+  "reference": 3524.6727089627393,
+  "spread_values": [
+   3538.9282103134474,
+   3524.672708962739
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.012117132278693852
+  },
+  "alternatives": {
+   "amp15_0": 10802.624936900555,
+   "ic3_5_0": 3508.771929824561,
+   "sw15_1": 3634.528016153458,
+   "c_mixc_base_1": 3524.672708962739
+  }
+ },
+ {
+  "sound": "Scream",
+  "scenario": "scream",
+  "feature": "oscillator duty",
+  "path": [
+   "oscillator",
+   "duty"
+  ],
+  "kind": "share",
+  "reference": 0.48539778449144005,
+  "spread_values": [
+   0.48533872598584427,
+   0.4828801611278953
+  ],
+  "tolerance": {
+   "mode": "abs",
+   "value": 0.03
+  },
+  "alternatives": {
+   "amp15_0": 0.1171125694093892,
+   "ic3_5_0": 0.48270676691729325,
+   "sw15_1": 0.4876325088339223,
+   "c_mixc_base_1": 0.4813695871097684
+  }
+ },
+ {
+  "sound": "Scream",
+  "scenario": "scream",
+  "feature": "pin 5 peak RMS (10 ms)",
+  "path": [
+   "out",
+   "p5",
+   "envelope",
+   "peak_rms_v"
+  ],
+  "kind": "v",
+  "reference": 0.4503709583194488,
+  "spread_values": [
+   0.44922420916571226,
+   0.5080908119400304
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 3.2086913166094155
+  },
+  "alternatives": {
+   "amp15_0": 0.0035039485769133346,
+   "ic3_5_0": 0.4482628788474988,
+   "sw15_1": 4.6693750824506126e-05,
+   "c_mixc_base_1": 0.7641255543578528
+  }
+ },
+ {
+  "sound": "Scream",
+  "scenario": "scream",
+  "feature": "pin 5 spectral centroid",
+  "path": [
+   "out",
+   "p5",
+   "spectrum",
+   "centroid_hz"
+  ],
+  "kind": "hz",
+  "reference": 3610.085297237505,
+  "spread_values": [
+   3607.4198038746727,
+   3612.509378686868
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 2942.5051082666223,
+   "ic3_5_0": 3613.497532487248,
+   "sw15_1": 3890.4376575329693,
+   "c_mixc_base_1": 3681.211189669403
+  }
+ },
+ {
+  "sound": "Cactus",
+  "scenario": "cactus",
+  "feature": "pin 5 peak RMS (5 ms)",
+  "path": [
+   "out",
+   "p5",
+   "envelope",
+   "peak_rms_v"
+  ],
+  "kind": "v",
+  "reference": 0.3705742949617962,
+  "spread_values": [
+   0.37057414560844104
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 0.37057308263171035,
+   "ic3_5_0": 0.3705743129901131,
+   "sw15_1": 0.37057128238487064,
+   "c_mixc_base_1": 0.37137504935743804
+  }
+ },
+ {
+  "sound": "Cactus",
+  "scenario": "cactus",
+  "feature": "pin 5 spectral centroid",
+  "path": [
+   "out",
+   "p5",
+   "spectrum",
+   "centroid_hz"
+  ],
+  "kind": "hz",
+  "reference": 472.28462535991025,
+  "spread_values": [
+   472.284336953471
+  ],
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 472.28265865498855,
+   "ic3_5_0": 472.28488911861774,
+   "sw15_1": 472.28215676648256,
+   "c_mixc_base_1": 482.36280241807464
+  }
+ },
+ {
+  "sound": "Mute",
+  "scenario": "mute",
+  "feature": "pin 5 peak RMS, pon muted",
+  "path": [
+   "out",
+   "p5",
+   "envelope",
+   "peak_rms_v"
+  ],
+  "kind": "v",
+  "reference": 0.4029346875483564,
+  "spread_values": [
+   0.4031468059218539
+  ],
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 0.3738570496979679,
+   "ic3_5_0": 0.40293357529760876,
+   "sw15_1": 0.9143041102036334,
+   "c_mixc_base_1": 0.41507205304766753
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr4 L-A f0",
+  "path": [
+   "filters",
+   "vr4",
+   "f0_hz"
+  ],
+  "kind": "hz",
+  "reference": 1158.8573928540002,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 1158.8573928540002,
+   "ic3_5_0": 1158.8573928540002,
+   "sw15_1": 1158.8573928540002,
+   "c_mixc_base_1": 1158.8573928540002
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr4 L-A Q",
+  "path": [
+   "filters",
+   "vr4",
+   "q"
+  ],
+  "kind": "q",
+  "reference": 12.788388286801927,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.02
+  },
+  "alternatives": {
+   "amp15_0": 12.788388286801895,
+   "ic3_5_0": 12.788388286801927,
+   "sw15_1": 12.788388286805393,
+   "c_mixc_base_1": 12.788388196560376
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr3 L-B f0",
+  "path": [
+   "filters",
+   "vr3",
+   "f0_hz"
+  ],
+  "kind": "hz",
+  "reference": 2016.183218729063,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 2016.183218729063,
+   "ic3_5_0": 2016.183218729063,
+   "sw15_1": 2016.183218729063,
+   "c_mixc_base_1": 2016.183218729063
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr3 L-B Q",
+  "path": [
+   "filters",
+   "vr3",
+   "q"
+  ],
+  "kind": "q",
+  "reference": 10.282448130167694,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.02
+  },
+  "alternatives": {
+   "amp15_0": 10.282448130167717,
+   "ic3_5_0": 10.282448130167694,
+   "sw15_1": 10.282448130165989,
+   "c_mixc_base_1": 10.282448030774232
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr2 R-A f0",
+  "path": [
+   "filters",
+   "vr2",
+   "f0_hz"
+  ],
+  "kind": "hz",
+  "reference": 1169.5801682892024,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 1169.5801682892024,
+   "ic3_5_0": 1169.5801682892024,
+   "sw15_1": 1169.5801682892024,
+   "c_mixc_base_1": 1169.5801682892024
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr2 R-A Q",
+  "path": [
+   "filters",
+   "vr2",
+   "q"
+  ],
+  "kind": "q",
+  "reference": 14.356942361126263,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.02
+  },
+  "alternatives": {
+   "amp15_0": 14.356942361126222,
+   "ic3_5_0": 14.356942361126263,
+   "sw15_1": 14.35694236113067,
+   "c_mixc_base_1": 14.35694224711751
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr1 R-B f0",
+  "path": [
+   "filters",
+   "vr1",
+   "f0_hz"
+  ],
+  "kind": "hz",
+  "reference": 2075.056831636513,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 2075.056831636513,
+   "ic3_5_0": 2075.056831636513,
+   "sw15_1": 2075.056831636513,
+   "c_mixc_base_1": 2075.056831636513
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr1 R-B Q",
+  "path": [
+   "filters",
+   "vr1",
+   "q"
+  ],
+  "kind": "q",
+  "reference": 14.471842870555557,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.02
+  },
+  "alternatives": {
+   "amp15_0": 14.471842870555673,
+   "ic3_5_0": 14.471842870555557,
+   "sw15_1": 14.471842870552505,
+   "c_mixc_base_1": 14.471842654999636
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr5 pon f0",
+  "path": [
+   "filters",
+   "vr5",
+   "f0_hz"
+  ],
+  "kind": "hz",
+  "reference": 247.7593173061053,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 247.7593173061053,
+   "ic3_5_0": 247.7593173061053,
+   "sw15_1": 247.7593173061053,
+   "c_mixc_base_1": 247.7593173061053
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr5 pon Q",
+  "path": [
+   "filters",
+   "vr5",
+   "q"
+  ],
+  "kind": "q",
+  "reference": 29.52019016279846,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.02
+  },
+  "alternatives": {
+   "amp15_0": 29.518528361426046,
+   "ic3_5_0": 29.52019016279846,
+   "sw15_1": 29.520190167866406,
+   "c_mixc_base_1": 29.520108029130963
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr6 rock f0",
+  "path": [
+   "filters",
+   "vr6",
+   "f0_hz"
+  ],
+  "kind": "hz",
+  "reference": 3568.863977081671,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 3568.863977081671,
+   "ic3_5_0": 3568.863977081671,
+   "sw15_1": 3568.863977081671,
+   "c_mixc_base_1": 3568.863977081671
+  }
+ },
+ {
+  "sound": "Filters (AC)",
+  "scenario": "ac",
+  "feature": "vr6 rock Q",
+  "path": [
+   "filters",
+   "vr6",
+   "q"
+  ],
+  "kind": "q",
+  "reference": 20.900292829071248,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.02
+  },
+  "alternatives": {
+   "amp15_0": 20.893281239917762,
+   "ic3_5_0": 20.900292829071248,
+   "sw15_1": 20.90029260418175,
+   "c_mixc_base_1": 20.899669258269313
+  }
+ },
+ {
+  "sound": "Mixer (AC)",
+  "scenario": "ac",
+  "feature": "base current -> pin 5, peak",
+  "path": [
+   "mixer_from_base_current",
+   "p5",
+   "peak_ohms"
+  ],
+  "kind": "ohms",
+  "reference": 127273.69538896279,
+  "tolerance": {
+   "mode": "db",
+   "value": 0.5
+  },
+  "alternatives": {
+   "amp15_0": 127273.69675862009,
+   "ic3_5_0": 127273.65532959471,
+   "sw15_1": 127274.48210857956,
+   "c_mixc_base_1": 117660.24754796829
+  }
+ },
+ {
+  "sound": "Mixer (AC)",
+  "scenario": "ac",
+  "feature": "low -3 dB corner",
+  "path": [
+   "mixer_from_base_current",
+   "p5",
+   "f_low_3db_hz"
+  ],
+  "kind": "hz",
+  "reference": 74.97441081455983,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 74.97439882806691,
+   "ic3_5_0": 74.97446737890915,
+   "sw15_1": 74.97481609108111,
+   "c_mixc_base_1": 71.86599771208509
+  }
+ },
+ {
+  "sound": "Mixer (AC)",
+  "scenario": "ac",
+  "feature": "high -3 dB corner",
+  "path": [
+   "mixer_from_base_current",
+   "p5",
+   "f_high_3db_hz"
+  ],
+  "kind": "hz",
+  "reference": 1789.7739103675706,
+  "tolerance": {
+   "mode": "rel",
+   "value": 0.01
+  },
+  "alternatives": {
+   "amp15_0": 1789.7740696575795,
+   "ic3_5_0": 1789.77391926585,
+   "sw15_1": 1789.781282324489,
+   "c_mixc_base_1": 2789.4512263117213
+  }
+ }
+]

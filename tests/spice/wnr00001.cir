@@ -1,0 +1,228 @@
+* WNR00001 Sound PCB (Taito Western Gun), pin-wired SPICE reference.
+*
+* Source: docs/trace/WNR00001_TRACE.md. Designators, pin numbers and net names follow
+* the trace; section numbers in the comments point to it. Part models: models.lib.
+*
+* Ports are the board connector pins 1-13.
+*
+* Parameters (override from the scenario):
+*   vr1 vr2 vr5 vr6  10 k trimmers (rheostats), set "just below oscillation" (manual)
+*   vr7 vr8          200 k trimmers (scream noise level, shot level)
+*   amp15            0: LM3900s on +5 V, 1: on +15 V      (trace U1)
+*   ic3_5            1: IC3 (the footstep filters) on +5 V whatever amp15 says
+*                    (trace U1: the real cabinet's footsteps alternate in pitch)
+*   sw15             0: MM5616 on +5 V,  1: on +15 V      (trace U1)
+*   c_mixc_base      0: 0.022 uF collector to GND, 1: base to GND (trace U5)
+*   ac_*             AC test-current amplitudes (A) for the probes at the end; zero
+*                    except in AC scenarios
+*   ff1_ic ff2_ic    74107 power-on states (FF1 right footsteps, FF2 left)
+*   noise_na         rms of the transient-noise current standing in for TR1's
+*                    avalanche noise (amps; level is not knowable from the sheet)
+
+.subckt WNR00001 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13
++ params: vr1=5k vr2=5k vr5=5k vr6=5k vr7=100k vr8=100k amp15=0 sw15=0 ic3_5=0
++ c_mixc_base=0 noise_na=0.1u noise_nt=5u ff1_ic=0 ff2_ic=0
++ ac_fsl_a=0 ac_fsl_b=0 ac_fsr_a=0 ac_fsr_b=0 ac_pon=0 ac_rock=0 ac_mix=0 ac_noise=0
+
+* ---- 8. Power ---------------------------------------------------------------------
+Rgnd2 p2 p1 1m
+C100a p4 p1 100u
+C100b p3 p1 100u
+C01a p3 p1 0.1u
+C01b p3 p1 0.1u
+Rp p3 P 1k
+* Supply pins not drawn on the sheet (U1): rail chosen by parameter.
+Rvamp5 p3 vamp {amp15 > 0.5 ? 1g : 1m}
+Rvamp15 p4 vamp {amp15 > 0.5 ? 1m : 1g}
+Rvamp3_5 p3 vamp3 {amp15 * (1 - ic3_5) > 0.5 ? 1g : 1m}
+Rvamp3_15 p4 vamp3 {amp15 * (1 - ic3_5) > 0.5 ? 1m : 1g}
+Rvsw5 p3 vsw {sw15 > 0.5 ? 1g : 1m}
+Rvsw15 p4 vsw {sw15 > 0.5 ? 1m : 1g}
+
+* ---- ICs (pins 1..14 in order) ------------------------------------------------------
+*               1   2      3     4  5     6      7  8  9       10 11      12      13 14
+XIC1 P fsr_qn fsr_q P fsl_q fsl_qn p1 P fsl_clk P P fsr_clk P p3 SN74107 ic1={ff1_ic} ic2={ff2_ic}
+*               1      2       3       4        5    6    7  8    9      10      11     12   13   14
+XIC2 pon_rc pon_inv rock_rc rock_inv ic2_a3 ic2_y3 p1 fsl_clk fsl_rc fsr_clk fsr_rc ic2_y6 ic2_a6 p3 SN7414
+*               1        2        3         4         5         6         7  8         9         10        11        12        13        14
+XIC3 fsl_b_p fsl_a_p fsl_a_sum fsl_a_out fsl_b_out fsl_b_sum p1 fsr_a_sum fsr_a_out fsr_b_out fsr_b_sum fsr_b_p fsr_a_p vamp3 LM3900
+XIC4 gun_p   scr_p   scr_m     scr_out   gun_amp   gun_sum   p1 pon_sum   pon_out   rock_out  rock_sum  rock_p  pon_p   vamp LM3900
+*               1        2   3        4        5        6     7  8     9     10 11       12 13       14
+XIC5 sw_a_in env sw_b_out sw_b_in scr_gate ic5_cc p1 ic5_ci ic5_co p1 sw_d_in p6 gun_gate vsw MM5616
+*               1      2      3  4  5   6        7  8      9        10       11     12      13      14
+XIC6 ic6_qn ic6_nc p1 p1 p10 gun_gate p1 ic6_nc ic6_rint ic6_cext ic6_rc ic6_nc ic6_nc p3 SN74121
+XIC7 ic7_qn ic7_nc p1 p1 scr_trig scr_gate p1 ic7_nc ic7_rint ic7_cext ic7_rc ic7_nc ic7_nc p3 SN74121
+
+* Pins with nothing drawn on them (unused gates/switch, /Q outputs): DC path only.
+Rnc1 ic2_a3 p1 1g
+Rnc2 ic2_y3 p1 1g
+Rnc3 ic2_a6 p1 1g
+Rnc4 ic2_y6 p1 1g
+Rnc5 ic5_cc p1 1g
+Rnc6 ic5_ci p1 1g
+Rnc7 ic5_co p1 1g
+Rnc8 ic6_qn p1 1g
+Rnc9 ic7_qn p1 1g
+Rnc10 ic6_nc p1 1g
+Rnc11 ic7_nc p1 1g
+
+* ---- 1. Footsteps, left (pin 7) ----------------------------------------------------
+R7in p7 fsl_rc 220
+C7in fsl_rc p1 0.01u
+D1 fsl_a_sum fsl_q D1S2075
+D2 fsl_b_sum fsl_qn D1S2075
+* filter L-A, IC3 amp 2
+RLA1 fsl_a_sum fsl_a_rm 100k
+RLA2 fsl_a_rm fsl_a_out 100k
+CLA1 fsl_a_sum fsl_a_cm 2200p
+CLA2 fsl_a_cm fsl_a_out 2200p
+CLA3 fsl_a_rm fsl_a_cm 2200p
+RVR4 fsl_a_cm p1 10k
+RLAp vcc5 fsl_a_p 560k
+RLAo fsl_a_out fsl_a_o1 3.3k
+CLAo fsl_a_o1 fs_bus 0.1u
+* filter L-B, IC3 amp 1
+RLB1 fsl_b_sum fsl_b_rm 100k
+RLB2 fsl_b_rm fsl_b_out 100k
+CLB1 fsl_b_sum fsl_b_cm 1000p
+CLB2 fsl_b_cm fsl_b_out 1000p
+CLB3 fsl_b_rm fsl_b_cm 2200p
+RVR3 fsl_b_cm p1 10k
+RLBp vcc5 fsl_b_p 560k
+RLBo fsl_b_out fsl_b_o1 3.3k
+CLBo fsl_b_o1 fs_bus 0.1u
+
+* ---- 2. Footsteps, right (pin 8) ---------------------------------------------------
+R8in p8 fsr_rc 220
+C8in fsr_rc p1 0.01u
+D3 fsr_a_sum fsr_q D1S2075
+D4 fsr_b_sum fsr_qn D1S2075
+* filter R-A, IC3 amp 3
+RRA1 fsr_a_sum fsr_a_rm 100k
+RRA2 fsr_a_rm fsr_a_out 100k
+CRA1 fsr_a_sum fsr_a_cm 2200p
+CRA2 fsr_a_cm fsr_a_out 2200p
+CRA3 fsr_a_rm fsr_a_cm 2200p
+RVR2 fsr_a_cm p1 {vr2}
+RRAp vcc5 fsr_a_p 560k
+RRAo fsr_a_out fsr_a_o1 3.3k
+CRAo fsr_a_o1 fs_bus 0.1u
+* filter R-B, IC3 amp 4
+RRB1 fsr_b_sum fsr_b_rm 100k
+RRB2 fsr_b_rm fsr_b_out 100k
+CRB1 fsr_b_sum fsr_b_cm 1000p
+CRB2 fsr_b_cm fsr_b_out 1000p
+CRB3 fsr_b_rm fsr_b_cm 2200p
+RVR1 fsr_b_cm p1 {vr1}
+RRBp vcc5 fsr_b_p 560k
+RRBo fsr_b_out fsr_b_o1 3.3k
+CRBo fsr_b_o1 fs_bus 0.1u
+
+* The sheet's "Vcc" is +5 V (it feeds the 74121s' pin 14).
+Rvcc5 p3 vcc5 1m
+
+* ---- 3. Noise source ----------------------------------------------------------------
+RN1 p4 noise_c 4.7k
+RN2 noise_c noise_e 15k
+CN1 noise_e p1 1u
+QTR1 noise_b noise_b noise_e Q2SC458
+DZTR1 noise_b noise_e DZEB
+* Stand-in for the avalanche noise of TR1's broken-down base-emitter junction.
+INTR1 noise_e noise_b DC 0 TRNOISE({noise_na} {noise_nt} 0 0)
+QTR2 noise_c noise_b p1 Q2SC458
+
+* ---- 4. Shot (pin 10) ---------------------------------------------------------------
+CG1 noise_c gun_c1 0.1u
+RVR8 gun_c1 gun_sum {vr8}
+RG1 gun_sum gun_amp 1meg
+RG2 vcc5 gun_p 2.2meg
+CG2 gun_amp gun_c2 0.1u
+RG3 gun_c2 tr4_b 47k
+RG4 env tr4_b 220k
+RG5 tr4_b p1 82k
+CG3 tr4_b p1 2200p
+RG6 env tr4_c 4.7k
+QTR4 tr4_c tr4_b p1 Q2SC458
+CENV env p1 4.7u
+RENV env p1 47k
+RSWA vcc5 sw_a_in 2.2k
+CG4 tr4_c gun_o1 1u
+RG7 gun_o1 mix_b 47k
+RIC6 vcc5 ic6_rint 22k
+CIC6 ic6_cext ic6_rc 4.7u
+
+* ---- 5. Scream (pin 12) -------------------------------------------------------------
+CS1 noise_c scr_c1 0.1u
+RVR7 scr_c1 scr_p {vr7}
+RS1 vcc5 scr_p 2.2meg
+RS2 scr_p scr_out 1meg
+RS3 scr_out scr_rc 100k
+CS2 scr_rc p1 1000p
+RS4 scr_rc scr_m 560k
+CS3 scr_out sw_b_in 0.1u
+RS5 sw_b_out mix_b 220k
+R12in p12 scr_trig 220
+C12in scr_trig p1 0.01u
+RIC7 vcc5 ic7_rint 33k
+CIC7 ic7_cext ic7_rc 4.7u
+
+* ---- 6. Pon (pin 11) ----------------------------------------------------------------
+R11in p11 pon_rc 220
+C11in pon_rc p1 0.01u
+D5 pon_sum pon_inv D1S2075
+RP1 pon_sum pon_rm 100k
+RP2 pon_rm pon_out 100k
+CP1 pon_sum pon_cm 0.033u
+CP2 pon_cm pon_out 0.033u
+CP3 pon_rm pon_cm 2200p
+RVR5 pon_cm p1 {vr5}
+RPp vcc5 pon_p 560k
+CPo pon_out pon_o1 0.1u
+RPo pon_o1 mix_b 47k
+
+* ---- 6. Rock (pin 13) ---------------------------------------------------------------
+R13in p13 rock_rc 220
+C13in rock_rc p1 0.01u
+D6 rock_sum rock_inv D1S2075
+RK1 rock_sum rock_rm 100k
+RK2 rock_rm rock_out 100k
+CK1 rock_sum rock_cm 470p
+CK2 rock_cm rock_out 470p
+CK3 rock_rm rock_cm 0.01u
+RVR6 rock_cm p1 {vr6}
+RKp vcc5 rock_p 560k
+CKo rock_out rock_o1 0.1u
+RKo rock_o1 mix_b 47k
+
+* ---- 7. Mixer, output, mute -----------------------------------------------------------
+* MIX_BUS runs straight to MIX_B, so they are one node (mix_b) here.
+RM1 fs_bus mix_b 220k
+RM2 p4 mix_b 390k
+RM3 mix_b p1 150k
+QTR3 mix_c mix_b mix_e Q2SC458
+RM4 p4 mix_c 5.6k
+* 0.022 uF: collector to GND as read (U5), or base to GND as the alternative.
+RCM1 mix_c c22 {c_mixc_base > 0.5 ? 1g : 1m}
+RCM2 mix_b c22 {c_mixc_base > 0.5 ? 1m : 1g}
+CM1 c22 p1 0.022u
+CM2 mix_c out_c1 10u
+RM5 out_c1 p5 22k
+CM3 mix_e p1 22u
+RM6 mix_e p1 2.2k
+CM4 p9 cac_c1 10u
+RM7 cac_c1 p5 15k
+RM8 p5 sw_d_in 2.2k
+
+* ---- Test probes (not on the board) --------------------------------------------------
+* AC current injection into each filter's - input, the mixer base and TR2's collector, for the
+* small-signal analyses. DC 0 and AC 0 by default, so they do nothing otherwise.
+Iac1 p1 fsl_a_sum DC 0 AC {ac_fsl_a}
+Iac2 p1 fsl_b_sum DC 0 AC {ac_fsl_b}
+Iac3 p1 fsr_a_sum DC 0 AC {ac_fsr_a}
+Iac4 p1 fsr_b_sum DC 0 AC {ac_fsr_b}
+Iac5 p1 pon_sum DC 0 AC {ac_pon}
+Iac6 p1 rock_sum DC 0 AC {ac_rock}
+Iac7 p1 mix_b DC 0 AC {ac_mix}
+Iac8 p1 noise_c DC 0 AC {ac_noise}
+
+.ends WNR00001

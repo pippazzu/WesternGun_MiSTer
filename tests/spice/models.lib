@@ -1,0 +1,180 @@
+* Part models for the WNR00001 sound board SPICE reference.
+*
+* Every subcircuit has its package pins as ports, in pin-number order, so the board
+* netlist (wnr00001.cir) can be wired pin by pin from docs/trace/WNR00001_TRACE.md.
+*
+* None of these are vendor models (there are none for these 1970s parts). Each is a
+* stand-in built from the datasheet's equivalent circuit or typical figures; the
+* shortcuts are listed in tests/spice/README.md. Parameters that the real board might
+* settle differently are .param values so a scenario can override them.
+
+* ---------------------------------------------------------------------------------
+* Discrete semiconductors
+* ---------------------------------------------------------------------------------
+
+* 1S2075 (Hitachi small-signal switching diode): 1N4148-class figures.
+.model D1S2075 D(IS=2.52n N=1.752 RS=0.568 BV=75 IBV=5u CJO=4p M=0.4 TT=20n)
+
+* 2SC458 rank C (hFE 120-240): generic small-signal NPN with hFE ~180.
+.model Q2SC458 NPN(IS=2e-14 BF=180 VAF=100 IKF=0.1 BR=4 RB=50 RC=1
++ CJE=10p VJE=0.7 MJE=0.33 CJC=4p VJC=0.7 MJC=0.33 TF=0.5n TR=50n)
+
+* Reverse-biased base-emitter junction of TR1 (noise source): zener at BVEB.
+.param bveb=7
+.model DZEB D(IS=1e-15 N=1 BV={bveb} IBV=1u NBV=1.5 RS=20)
+
+* ---------------------------------------------------------------------------------
+* LM3900 quad Norton amplifier
+* ---------------------------------------------------------------------------------
+* One amplifier, after the datasheet's schematic:
+*   + input: current mirror (Qm1 diode, Qm2) that pulls the mirrored current out of
+*   the - input node.
+*   - input: base of the common-emitter gain transistor Q1, collector load a 200 uA
+*   current source, 3 pF compensation from collector to base.
+*   Output: NPN Darlington emitter follower, 1.3 mA pull-down current sink, and a PNP
+*   (emitter at the output) that sinks more when the output is pulled above the
+*   gain node.
+* The two current sources are soft-limited (tanh) so they turn off at the rails.
+.model QNORN NPN(IS=1e-14 BF=150 VAF=75 CJE=0.5p CJC=0.3p TF=0.3n)
+.model QNORP PNP(IS=1e-14 BF=50 VAF=50 CJE=0.5p CJC=0.3p TF=1n)
+
+.subckt NORTON inp inm out vp gnd
+Qm1 inp inp gnd QNORN
+Qm2 inm inp gnd QNORN
+Q1  n1 inm gnd QNORN
+Bi1 vp n1 I = 200u*tanh(max(V(vp,n1),0)/0.1)
+Cc  n1 inm 3p
+Q2  vp n1 n2 QNORN
+Q3  vp n2 out QNORN
+Bpd out gnd I = 1.3m*tanh(max(V(out,gnd),0)/0.1)
+Q4  gnd n1 out QNORP
+.ends NORTON
+
+*           1    2    3    4    5    6    7   8    9    10   11   12   13   14
+.subckt LM3900 inp1 inp2 inm2 out2 out1 inm1 gnd inm3 out3 out4 inm4 inp4 inp3 vp
+X1 inp1 inm1 out1 vp gnd NORTON
+X2 inp2 inm2 out2 vp gnd NORTON
+X3 inp3 inm3 out3 vp gnd NORTON
+X4 inp4 inm4 out4 vp gnd NORTON
+.ends LM3900
+
+* ---------------------------------------------------------------------------------
+* MM5616 quad CMOS analogue switch, 4016-type pinout
+* ---------------------------------------------------------------------------------
+* A: 1-2 ctl 13, B: 4-3 ctl 5, C: 8-9 ctl 6, D: 11-10 ctl 12, VSS 7, VDD 14.
+* Each switch: smooth voltage-controlled resistor (ron/roff), on above VDD/2, plus
+* the protection diodes from both terminals to VDD and VSS.
+.param sw_ron=500
+.model SWMM SW(RON={sw_ron} ROFF=1e10 VT=0 VH=0.2)
+
+.subckt MMSW a b ctl vdd vss
+S1 a b ctl vth SWMM
+Bvth vth vss V = V(vdd,vss)/2
+Da1 a vdd D1S2075
+Da2 vss a D1S2075
+Db1 b vdd D1S2075
+Db2 vss b D1S2075
+.ends MMSW
+
+*            1   2   3   4   5    6    7   8   9   10  11  12   13   14
+.subckt MM5616 a_i a_o b_o b_i b_c c_c vss c_i c_o d_o d_i d_c a_c vdd
+XA a_i a_o a_c vdd vss MMSW
+XB b_i b_o b_c vdd vss MMSW
+XC c_i c_o c_c vdd vss MMSW
+XD d_i d_o d_c vdd vss MMSW
+.ends MM5616
+
+* ---------------------------------------------------------------------------------
+* TTL
+* ---------------------------------------------------------------------------------
+* Output stage stand-in for all TTL here: 0.2 V low / 3.4 V high behind 50 ohm.
+* Input stand-in: 4 k pull-up to VCC (about the 1.1 mA a standard TTL input sources
+* when pulled low).
+
+* 7414 hex Schmitt inverter. Thresholds VT+ = 1.7 V, VT- = 0.9 V.
+.subckt ST14 a y vcc gnd
+Rin vcc a 4k
+Bs ss gnd V = V(sd,gnd) > 0.5 ? (V(a,gnd) > 0.9 ? 1 : 0) : (V(a,gnd) > 1.7 ? 1 : 0)
+Rs ss sd 1k
+Cs sd gnd 10p
+Bo yo gnd V = V(sd,gnd) > 0.5 ? 0.2 : 3.4
+Ro yo y 50
+.ends ST14
+
+*           1  2  3  4  5  6  7   8  9  10 11 12 13 14
+.subckt SN7414 a1 y1 a2 y2 a3 y3 gnd y4 a4 y5 a5 y6 a6 vcc
+X1 a1 y1 vcc gnd ST14
+X2 a2 y2 vcc gnd ST14
+X3 a3 y3 vcc gnd ST14
+X4 a4 y4 vcc gnd ST14
+X5 a5 y5 vcc gnd ST14
+X6 a6 y6 vcc gnd ST14
+.ends SN7414
+
+* 74107 dual JK flip-flop (negative-edge clock, active-low clear), XSPICE d_jkff.
+* Power-on state is not defined by the circuit; instance parameters ic1/ic2 choose it.
+.model ADC_TTL adc_bridge(in_low=0.8 in_high=2.0)
+.model DAC_TTL dac_bridge(out_low=0.2 out_high=3.4 out_undef=1.8 t_rise=10n t_fall=10n)
+.model DINV d_inverter(rise_delay=10n fall_delay=10n)
+.model DZERO d_pulldown
+
+*            1   2    3   4   5   6    7   8   9    10    11  12   13    14
+.subckt SN74107 j1 q1n q1 k1 q2 q2n gnd j2 ck2 clr2n k2 ck1 clr1n vcc params: ic1=0 ic2=0
+.model JKFF1 d_jkff(ic={ic1})
+.model JKFF2 d_jkff(ic={ic2})
+Rj1 vcc j1 4k
+Rk1 vcc k1 4k
+Rc1 vcc ck1 4k
+Rr1 vcc clr1n 4k
+Rj2 vcc j2 4k
+Rk2 vcc k2 4k
+Rc2 vcc ck2 4k
+Rr2 vcc clr2n 4k
+Aadc [j1 k1 ck1 clr1n j2 k2 ck2 clr2n] [dj1 dk1 dc1 dr1 dj2 dk2 dc2 dr2] ADC_TTL
+Ai1 dc1 dc1n DINV
+Ai2 dc2 dc2n DINV
+Ar1 dr1 dr1h DINV
+Ar2 dr2 dr2h DINV
+Az zero DZERO
+Aff1 dj1 dk1 dc1n zero dr1h dq1 dq1n JKFF1
+Aff2 dj2 dk2 dc2n zero dr2h dq2 dq2n JKFF2
+Adac [dq1 dq1n dq2 dq2n] [o1 o1n o2 o2n] DAC_TTL
+Ro1 o1 q1 50
+Ro1n o1n q1n 50
+Ro2 o2 q2 50
+Ro2n o2n q2n 50
+.ends SN74107
+
+* 74121 one-shot. Behavioural stand-in for the internal timing, with the external
+* R and C really in the circuit, so the pulse width comes from the drawn parts:
+*   - trigger: rising edge of B while (A1 AND A2) is low (non-retriggerable);
+*   - Cext between pins 10 and 11; pin 10 is the internal return (tied to GND here);
+*   - Rint = 2 k between pin 9 and pin 11;
+*   - on trigger the capacitor is discharged (1 ohm) to 50 mV, then charges from pin 11's
+*     resistors; Q ends when V(11) reaches VCC/2, giving tw = ln2 * R * C as in the
+*     datasheet's timing equation.
+*            1  2   3  4  5 6 7   8   9    10   11    12   13   14
+.subckt SN74121 qn nc2 a1 a2 b q gnd nc8 rint cext rcext nc12 nc13 vcc
+Rnc2 nc2 gnd 1g
+Rnc8 nc8 gnd 1g
+Rnc12 nc12 gnd 1g
+Rnc13 nc13 gnd 1g
+Rint rint rcext 2k
+Rret cext gnd 1m
+Btl tl gnd V = (V(b,gnd) > 1.5 && !(V(a1,gnd) > 1.5 && V(a2,gnd) > 1.5)) ? 1 : 0
+Rtd tl tld 10k
+Ctd tld gnd 1n
+Bed ed gnd V = (V(tl,gnd) > 0.5 && V(tld,gnd) < 0.3) ? 1 : 0
+Bds ds gnd V = ((V(ed,gnd) > 0.5 && V(qd,gnd) < 0.5) || (V(dd,gnd) > 0.5 && V(rcext,cext) > 0.05)) ? 1 : 0
+Rds ds dd 1k
+Cds dd gnd 10p
+Bq qs gnd V = ((V(ed,gnd) > 0.5 && V(qd,gnd) < 0.5) || (V(qd,gnd) > 0.5 && (V(dd,gnd) > 0.5 || V(rcext,cext) < V(vcc,gnd)/2))) ? 1 : 0
+Rq qs qd 1k
+Cq qd gnd 10p
+Bdis rcext cext I = V(dd,gnd) * V(rcext,cext) / 1
+Rb vcc b 4k
+Boq oq gnd V = 0.2 + 3.2*V(qd,gnd)
+Roq oq q 50
+Boqn oqn gnd V = 3.4 - 3.2*V(qd,gnd)
+Roqn oqn qn 50
+.ends SN74121
