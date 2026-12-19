@@ -85,17 +85,6 @@ is the registers' power-up contents (`PROM_INIT` of `westerngun_core`, set in
 build script writes it before each compile. Before a compile from the Quartus GUI, run
 `make_roms.py` once.
 
-**Other images without a rebuild.** The core still takes a ROM download, ioctl index 0,
-the four files in the table's order, over its built-in images.
-`python scripts/make_roms.py --zip` writes `build/westerngun.zip` and a second MRA,
-`build/Western Gun (P-ROM zip).mra`, that sends it: the zip goes to `games/mame/`, that
-MRA to `_Arcade/`. Neither MRA has CRCs, because the images are drafts; add them when
-real dumps exist.
-
-An MRA from before 12 December 2026 names `westerngun.zip`. With it, MiSTer downloads
-the zip's images over the built-in ones, so an old zip brings the old drafts back:
-replace the MRA with the new one.
-
 ## Controls
 
 hps_io's `joystick_0` is the left player, `joystick_1` the right player:
