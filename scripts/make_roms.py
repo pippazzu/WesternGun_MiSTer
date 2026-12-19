@@ -8,7 +8,7 @@
                                            this script writes, or a draft has the wrong size
 
 The four P-ROMs have never been dumped. Their images are the drafts in
-prom_draft/ (reconstructed from screenshots; see README.md and docs/PROM_RECOVERY.md).
+prom_draft/ (reconstructed from recordings of real cabinets; see README.md and docs/PROM_RECOVERY.md).
 
 They are built into the RBF: westerngun_proms.hex holds the 128 bytes, one a
 line, in the order of LAYOUT, and rtl/mister/westerngun_core.v takes it as its
@@ -61,7 +61,7 @@ def mra_text(with_zip=False):
     else:
         rom = [
             '    <!-- No ROM files: the four 32x8 P-ROMs, never dumped, are built into',
-            '         the RBF as draft images rebuilt from screenshots (prom_draft/). -->',
+            '         the RBF as draft images recreated from recordings (prom_draft/). -->',
         ]
     return '\n'.join([
         '<misterromdescription>',
