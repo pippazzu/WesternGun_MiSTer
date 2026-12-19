@@ -2,7 +2,7 @@
 
 The core runs the main board's section modules (`rtl/`) on MiSTer-devel's own framework,
 [Template_MiSTer](https://github.com/MiSTer-devel/Template_MiSTer), the same way as the
-Fonz core (`mister/` there). No JTFRAME.
+Fonz core (`mister/` there).
 
 ## Layout
 
